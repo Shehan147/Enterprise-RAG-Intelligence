@@ -1,0 +1,28 @@
+# Synthetic enterprise user → role mappings for assessment demo
+users:
+  alice.chen:
+    display_name: Alice Chen
+    department: Human Resources
+    roles: [hr_manager, employee]
+  bob.martinez:
+    display_name: Bob Martinez
+    department: Engineering
+    roles: [engineer, employee]
+  carol.wright:
+    display_name: Carol Wright
+    department: Compliance & Audit
+    roles: [auditor, compliance_officer]
+  david.kim:
+    display_name: David Kim
+    department: Finance
+    roles: [finance_analyst, employee]
+  eve.nakamura:
+    display_name: Eve Nakamura
+    department: Executive Office
+    roles: [executive, employee]
+  frank.guest:
+    display_name: Frank Guest
+    department: Contractors
+    roles: [contractor]
+
+default_roles: [employee]

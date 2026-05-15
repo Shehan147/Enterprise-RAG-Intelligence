@@ -1,0 +1,45 @@
+# Role-based access control for data silos and sensitivity levels
+roles:
+  employee:
+    description: Baseline staff access
+    allowed_sources: [documents, reports, operational]
+    max_classification: internal
+  engineer:
+    description: Engineering and platform data
+    allowed_sources: [documents, reports, json_logs, operational, sql]
+    max_classification: confidential
+  hr_manager:
+    description: HR policies and workforce data
+    allowed_sources: [documents, reports, sql, operational]
+    max_classification: confidential
+  finance_analyst:
+    description: Financial records and forecasts
+    allowed_sources: [documents, reports, sql, operational]
+    max_classification: confidential
+  compliance_officer:
+    description: Compliance and regulatory artifacts
+    allowed_sources: [documents, reports, json_logs, sql, compliance]
+    max_classification: restricted
+  auditor:
+    description: Read-only audit across silos (no executive compensation)
+    allowed_sources: [documents, reports, json_logs, sql, compliance, operational]
+    max_classification: confidential
+    denied_tags: [executive_compensation]
+  executive:
+    description: Broad strategic access including restricted summaries
+    allowed_sources: [documents, reports, json_logs, sql, compliance, operational]
+    max_classification: restricted
+  contractor:
+    description: Minimal external access
+    allowed_sources: [documents]
+    max_classification: public
+
+classification_order: [public, internal, confidential, restricted]
+
+source_labels:
+  documents: PDFs and internal policy documents
+  sql: Structured database exports
+  json_logs: Security and application audit logs
+  reports: Technical and operational reports
+  compliance: Regulatory and compliance records
+  operational: Day-to-day operational datasets

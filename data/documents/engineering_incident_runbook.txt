@@ -1,0 +1,12 @@
+ACME ENGINEERING — INCIDENT RESPONSE RUNBOOK v3.2
+Classification: CONFIDENTIAL | Source: documents | Allowed roles: engineer, executive, auditor
+
+Severity definitions:
+  SEV-1: Customer-facing outage > 15 minutes — page on-call immediately (PAGER-OPS).
+  SEV-2: Degraded service or partial outage — war room within 30 minutes.
+  SEV-3: Non-customer impact — resolve within business hours.
+
+On-call rotation: payments-api (Bob Martinez primary), auth-service (team-auth). Escalation path: L1 → L2 → VP Engineering.
+Post-incident reviews must be filed within 5 business days in folder reports/postmortems/.
+
+Related log query: filter json_logs for event_type "api_error" and service "payments-api".

@@ -1,0 +1,4 @@
+incident_id,severity,service,opened_at,resolved_at,summary,owner
+INC-2024-0412,SEV-1,payments-api,2024-04-12T08:14:00Z,2024-04-12T09:02:00Z,Database connection pool exhaustion during payroll window,Bob Martinez
+INC-2024-0388,SEV-2,auth-service,2024-03-28T14:22:00Z,2024-03-28T16:10:00Z,Elevated MFA failures after IdP certificate rotation,team-auth
+INC-2024-0510,SEV-3,reporting-batch,2024-05-10T02:00:00Z,2024-05-10T06:45:00Z,Nightly ETL delay 4.5 hours — no customer impact,ops-data

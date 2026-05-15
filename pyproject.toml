@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-rag"
+version = "1.0.0"
+description = "Secure enterprise RAG with RBAC and multi-silo retrieval"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.109.0",
+  "uvicorn[standard]>=0.27.0",
+  "pydantic>=2.5.0",
+  "pydantic-settings>=2.1.0",
+  "pyyaml>=6.0.1",
+  "chromadb>=0.4.22",
+  "sentence-transformers>=2.3.0",
+  "rank-bm25>=0.2.2",
+  "numpy>=1.26.0",
+  "pandas>=2.1.0",
+  "pypdf>=4.0.0",
+  "httpx>=0.26.0",
+  "python-multipart>=0.0.6",
+  "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0", "pytest-asyncio>=0.23.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

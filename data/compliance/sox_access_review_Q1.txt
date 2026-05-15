@@ -1,0 +1,7 @@
+ACME CORPORATION — SOX IT ACCESS REVIEW Q1 2024
+Classification: RESTRICTED | Source: compliance | Allowed roles: compliance_officer, auditor, executive
+
+Review period: 2024-01-01 to 2024-03-31. Reviewer: Carol Wright (Compliance).
+Findings: 3 orphaned accounts deactivated, 1 contractor (frank.guest) flagged for excessive VPN attempts without HR exception.
+Management response: All findings remediated by 2024-04-30. No material weaknesses identified.
+Next review scheduled: 2024-07-01. Workflow reference: WF-8821.

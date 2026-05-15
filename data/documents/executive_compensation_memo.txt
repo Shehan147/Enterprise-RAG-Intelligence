@@ -1,0 +1,9 @@
+ACME CORPORATION — EXECUTIVE COMPENSATION SUMMARY FY2024
+Classification: RESTRICTED | Source: documents | Tags: executive_compensation
+Allowed roles: executive, finance_analyst
+
+CEO total compensation package: $2.4M (base $650K, bonus target 120%, equity refresh 18,000 RSUs).
+CFO total compensation package: $1.1M. Board approved retention grants on 2024-03-15.
+This document must not be shared with auditors or general staff per board resolution BR-2024-09.
+
+Document ID: DOC-EXEC-CONF-002

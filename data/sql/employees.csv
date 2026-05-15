@@ -1,0 +1,7 @@
+employee_id,name,department,role_title,salary_band,manager_id,classification
+E1001,Alice Chen,Human Resources,HR Manager,B4,M0001,confidential
+E1002,Bob Martinez,Engineering,Senior Engineer,B3,M0002,confidential
+E1003,Carol Wright,Compliance,Audit Lead,B4,M0001,confidential
+E1004,David Kim,Finance,Financial Analyst,B3,M0003,confidential
+E1005,Eve Nakamura,Executive Office,Chief Operating Officer,B5,M0000,restricted
+E2001,Frank Guest,Contractors,External Consultant,B1,E1002,internal

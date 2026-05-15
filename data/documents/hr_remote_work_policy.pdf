@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 758 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+(hr_remote_work_policy) Tj
+0 -14 Td (ACME CORPORATION ? REMOTE WORK POLICY \(HR-2024-07\)) Tj
+0 -14 Td (Classification: INTERNAL | Source: documents | Allowed roles: employee, hr_manager, execut) Tj
+0 -14 Td () Tj
+0 -14 Td (Effective January 2024, all full-time employees may work remotely up to 3 days per week wi) Tj
+0 -14 Td (Contractors are limited to on-site access only unless a written exception is granted by HR) Tj
+0 -14 Td (Security requirements: VPN mandatory, company-managed laptop, MFA enabled on all SaaS tool) Tj
+0 -14 Td (Violations of remote access policy are logged under audit category REMOTE_ACCESS and revie) Tj
+0 -14 Td () Tj
+0 -14 Td (Contact: hr-policy@acme.corp | Document ID: DOC-HR-001) Tj
+0 -14 Td () Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001050 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1120
+%%EOF

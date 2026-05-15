@@ -1,0 +1,5 @@
+{"timestamp": "2024-05-14T09:12:33Z", "event_type": "auth_failure", "user": "unknown", "ip": "203.0.113.45", "resource": "/api/admin", "detail": "Invalid credentials — 5th attempt", "classification": "confidential"}
+{"timestamp": "2024-05-14T09:12:35Z", "event_type": "account_lockout", "user": "svc_backup", "ip": "203.0.113.45", "resource": "auth-service", "detail": "Service account locked pending security review", "classification": "confidential"}
+{"timestamp": "2024-05-14T11:04:01Z", "event_type": "policy_violation", "user": "frank.guest", "ip": "198.51.100.22", "resource": "vpn", "detail": "Contractor attempted remote access without HR-EXC approval", "classification": "internal"}
+{"timestamp": "2024-05-14T14:30:00Z", "event_type": "audit_export", "user": "carol.wright", "ip": "10.0.4.88", "resource": "compliance-db", "detail": "Exported Q1 access review — approved workflow WF-8821", "classification": "confidential"}
+{"timestamp": "2024-05-15T03:22:18Z", "event_type": "api_error", "service": "payments-api", "status": 503, "detail": "Upstream timeout payment-processor — correlated INC-2024-0412", "classification": "confidential"}

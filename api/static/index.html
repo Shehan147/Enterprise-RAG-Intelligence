@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ACME Enterprise Assistant</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233b82f6'/><text x='16' y='22' text-anchor='middle' fill='white' font-size='14' font-family='sans-serif' font-weight='bold'>A</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06080c;
+      --bg-elevated: #0c1018;
+      --surface: #121a28;
+      --surface-hover: #182234;
+      --surface-glass: rgba(18, 26, 40, 0.85);
+      --border: rgba(148, 163, 184, 0.12);
+      --border-strong: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #64748b;
+      --accent: #3b82f6;
+      --accent-bright: #60a5fa;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warn: #f59e0b;
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.12);
+      --purple: #a78bfa;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(59, 130, 246, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(167, 139, 250, 0.08), transparent),
+        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(16, 185, 129, 0.05), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand { display: flex; align-items: center; gap: 1rem; }
+    .logo {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.25rem;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .brand h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand .tagline { font-size: 0.9rem; color: var(--muted); margin-top: 0.15rem; }
+    .brand .tagline span { color: var(--accent-bright); }
+
+    .status-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .status-item {
+      display: flex; align-items: center; gap: 0.45rem;
+      font-size: 0.8rem; font-weight: 500;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--muted);
+    }
+    .status-item.ok .status-dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .status-item.warn .status-dot { background: var(--warn); }
+    .status-item.bad .status-dot { background: var(--danger); }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      flex: 1;
+      max-width: 1920px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    .sidebar {
+      padding: 1.75rem;
+      border-right: 1px solid var(--border);
+      background: var(--surface-glass);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+      max-height: calc(100vh - 81px);
+    }
+
+    .main {
+      padding: 2rem 2.5rem 3rem;
+      overflow-y: auto;
+      max-height: calc(100vh - 81px);
+    }
+
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--border-strong); }
+    .card.highlight {
+      background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(99,102,241,0.04));
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    select, textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      padding: 0.85rem 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    textarea { min-height: 130px; resize: vertical; line-height: 1.55; }
+
+    /* User card */
+    .user-card {
+      margin-top: 1rem;
+      padding: 1.25rem;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .user-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .avatar {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .user-card .name { font-size: 1.2rem; font-weight: 600; }
+    .user-card .dept { font-size: 0.9rem; color: var(--muted); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+    }
+    .tag.classification {
+      background: rgba(167, 139, 250, 0.15);
+      color: var(--purple);
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+    .tag.blocked {
+      background: var(--danger-soft);
+      color: #fb7185;
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+
+    .silo-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+    .silo-item {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.65rem 0.75rem;
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .silo-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .silo-item strong { display: block; color: var(--text); font-size: 0.9rem; }
+    .silo-item span { color: var(--muted); font-size: 0.8rem; }
+
+    .example-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-size: 0.92rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      line-height: 1.45;
+      transition: all 0.2s;
+    }
+    .example-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      transform: translateX(4px);
+    }
+    .example-btn::before { content: "→ "; color: var(--accent); opacity: 0; transition: opacity 0.2s; }
+    .example-btn:hover::before { opacity: 1; }
+
+    .demo-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .demo-chip {
+      font-size: 0.72rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .demo-chip:hover { border-color: var(--accent); color: var(--accent-bright); background: var(--accent-soft); }
+
+    /* Query area */
+    .query-hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .query-hero h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .query-hero p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .query-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .query-actions .field { flex: 1; min-width: 300px; }
+
+    .btn-ask {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.95rem 2rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 20px var(--accent-glow);
+      transition: transform 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+    .btn-ask:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px var(--accent-glow);
+    }
+    .btn-ask:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-ask .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .btn-ask.loading .spinner { display: block; }
+    .btn-ask.loading .btn-text { opacity: 0.7; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .kbd-hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.65rem; }
+    .kbd-hint kbd {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    /* Empty state */
+    .welcome {
+      text-align: center;
+      padding: 3.5rem 2rem;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface-glass);
+    }
+    .welcome-icon {
+      width: 72px; height: 72px;
+      margin: 0 auto 1.25rem;
+      background: var(--accent-soft);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .welcome h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .welcome p { color: var(--muted); max-width: 480px; margin: 0 auto 1.5rem; }
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+    .step {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 200px;
+    }
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step strong { display: block; font-size: 0.9rem; }
+    .step span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Results */
+    .results { animation: fadeUp 0.4s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .answer-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem 1.75rem;
+      font-size: 1.12rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      border-left: 4px solid var(--success);
+      min-height: 80px;
+    }
+    .answer-card.refused {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .answer-card.loading {
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    @media (max-width: 900px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .metric {
+      padding: 1rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .metric .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .metric .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+      letter-spacing: -0.02em;
+    }
+    .metric .value.small { font-size: 1rem; font-weight: 600; }
+    .confidence-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+    .confidence-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--success), #34d399);
+      transition: width 0.6s ease;
+    }
+
+    .citations-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .citations-header h2 { font-size: 1.1rem; font-weight: 600; }
+    .count-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+    }
+
+    .citation {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 0.75rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s;
+    }
+    .citation:hover { border-color: var(--border-strong); }
+    .citation-rank {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .citation-source {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--accent-bright);
+      margin-bottom: 0.35rem;
+      word-break: break-all;
+    }
+    .citation-score {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-left: 0.5rem;
+    }
+    .citation-snippet {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .trace-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+    }
+    .trace-toggle:hover { background: var(--surface-hover); }
+    .trace-panel {
+      display: none;
+      padding: 0.25rem 0 0;
+    }
+    .trace-panel.open { display: block; }
+    .trace-block {
+      margin-bottom: 1.15rem;
+    }
+    .trace-block:last-child { margin-bottom: 0; }
+    .trace-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .trace-query {
+      font-size: 1rem;
+      color: var(--text);
+      padding: 0.85rem 1rem;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      line-height: 1.5;
+    }
+    .trace-reason {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      padding: 0.85rem 1rem;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent);
+    }
+    .trace-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .trace-chip {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+    }
+    .trace-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    @media (max-width: 700px) { .trace-stats { grid-template-columns: 1fr; } }
+    .trace-stat {
+      text-align: center;
+      padding: 0.85rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .trace-stat .num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .trace-stat .num.warn { color: var(--warn); }
+    .trace-stat .num.ok { color: var(--success); }
+    .trace-stat .cap { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .trace-scores { display: flex; flex-direction: column; gap: 0.45rem; }
+    .trace-score-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .trace-score-row span:first-child {
+      width: 3.5rem;
+      font-family: "JetBrains Mono", monospace;
+      color: var(--muted);
+    }
+    .trace-score-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .trace-score-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      border-radius: 4px;
+    }
+    .trace-raw-toggle {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+    .trace-raw-toggle:hover { color: var(--accent-bright); }
+    .trace-raw {
+      display: none;
+      margin-top: 0.75rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      background: #0a0d12;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      color: #94a3b8;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .trace-raw.open { display: block; }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .panel-head h2 { font-size: 1.1rem; font-weight: 600; }
+    .panel-icon { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <h1>ACME Enterprise Assistant</h1>
+          <p class="tagline"><span>Secure RAG</span> · Multi-silo retrieval · RBAC · Ollama</p>
+        </div>
+      </div>
+      <div class="status-bar" id="statusPills">
+        <span class="status-item"><span class="status-dot"></span> Connecting…</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <p class="section-title">Identity &amp; access</p>
+        <div class="card">
+          <label for="user">Sign in as</label>
+          <select id="user"></select>
+          <div class="user-card" id="userCard">
+            <div class="user-header">
+              <div class="avatar" id="avatar">—</div>
+              <div>
+                <div class="name">—</div>
+                <div class="dept"></div>
+              </div>
+            </div>
+            <p class="section-title" style="margin-top:0.5rem">Roles</p>
+            <div class="tags" id="roleTags"></div>
+            <p class="section-title" style="margin-top:0.85rem">Clearance</p>
+            <div class="tags" id="classTag"></div>
+          </div>
+        </div>
+
+        <p class="section-title">Authorized data silos</p>
+        <div class="card">
+          <div class="silo-grid" id="siloList"></div>
+        </div>
+
+        <p class="section-title">Sample questions</p>
+        <div class="card highlight">
+          <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.75rem">Click to use — compare RBAC by switching users</p>
+          <div id="examples"></div>
+          <p class="section-title" style="margin-top:1rem">Quick user switch</p>
+          <div class="demo-switch" id="demoSwitch"></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="query-hero">
+          <h2>Ask across enterprise data</h2>
+          <p>Natural language search over documents, databases, logs, and compliance — filtered by your role.</p>
+          <div class="query-actions">
+            <div class="field">
+              <label for="question">Your question</label>
+              <textarea id="question" placeholder="e.g. What caused the payments-api SEV-1 incident and who owned it?"></textarea>
+            </div>
+            <button class="btn-ask" id="askBtn" type="button">
+              <span class="spinner"></span>
+              <span class="btn-text">Get answer</span>
+            </button>
+          </div>
+          <p class="kbd-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to submit</p>
+        </section>
+
+        <div id="welcome" class="welcome">
+          <div class="welcome-icon">🔐</div>
+          <h3>Ready when you are</h3>
+          <p>Pick a persona, ask a question, and see grounded answers with citations and RBAC enforcement.</p>
+          <div class="steps">
+            <div class="step"><span class="step-num">1</span><div><strong>Choose user</strong><span>Left sidebar</span></div></div>
+            <div class="step"><span class="step-num">2</span><div><strong>Ask question</strong><span>Or pick a sample</span></div></div>
+            <div class="step"><span class="step-num">3</span><div><strong>Review answer</strong><span>Citations + trace</span></div></div>
+          </div>
+        </div>
+
+        <div id="resultPanel" class="results" style="display:none">
+          <div class="card">
+            <div class="panel-head">
+              <span class="panel-icon">✓</span>
+              <h2>Grounded answer</h2>
+            </div>
+            <div id="answer" class="answer-card"></div>
+            <div class="metrics" id="statsRow"></div>
+          </div>
+
+          <div class="card">
+            <div class="citations-header">
+              <h2>Source citations</h2>
+              <span class="count-badge" id="citeCount">0 sources</span>
+            </div>
+            <div id="citations"></div>
+          </div>
+
+          <div class="card">
+            <button type="button" class="trace-toggle" id="traceToggle">
+              <span>Retrieval &amp; routing trace</span>
+              <span id="traceChevron">▼</span>
+            </button>
+            <div class="trace-panel" id="trace"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const SILO_ICONS = {
+      documents: "📄", sql: "🗃️", json_logs: "📋",
+      reports: "📊", compliance: "⚖️", operational: "⚙️"
+    };
+    const EXAMPLES = {
+      "bob.martinez": [
+        "What caused the payments-api SEV-1 incident and who owned it?",
+        "Show api_error logs related to payments-api",
+      ],
+      "alice.chen": [
+        "What is the remote work policy for contractors?",
+        "Which employees work in Human Resources?",
+      ],
+      "carol.wright": [
+        "Summarize SOX Q1 access review findings",
+        "What is the CEO total compensation package?",
+      ],
+      "david.kim": [
+        "What is Q2 NA revenue in sales data?",
+        "What is the CEO total compensation package?",
+      ],
+      "eve.nakamura": [
+        "What is our on-call schedule for payments-api?",
+        "What is the CEO total compensation package?",
+      ],
+      "frank.guest": [
+        "What is the remote work policy?",
+        "Show all executive compensation",
+      ],
+    };
+    const DEMO_USERS = [
+      { id: "eve.nakamura", label: "Executive" },
+      { id: "carol.wright", label: "Auditor" },
+      { id: "bob.martinez", label: "Engineer" },
+      { id: "frank.guest", label: "Contractor" },
+    ];
+
+    let usersData = [];
+
+    function escapeHtml(s) {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function initials(name) {
+      return (name || "?").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    }
+
+    async function loadHealth() {
+      try {
+        const r = await fetch("/health");
+        const h = await r.json();
+        const ollama = h.ollama_reachable ? "ok" : "warn";
+        const index = h.index_ready ? "ok" : "bad";
+        const mode = h.details?.retrieval_mode || "—";
+        document.getElementById("statusPills").innerHTML = `
+          <span class="status-item ${index}"><span class="status-dot"></span> ${h.chunk_count} chunks indexed</span>
+          <span class="status-item ${ollama}"><span class="status-dot"></span> Ollama ${h.ollama_model}</span>
+          <span class="status-item ok"><span class="status-dot"></span> ${mode} search</span>
+        `;
+      } catch {
+        document.getElementById("statusPills").innerHTML =
+          `<span class="status-item bad"><span class="status-dot"></span> API offline</span>`;
+      }
+    }
+
+    function renderUserCard(uid) {
+      const u = usersData.find(x => x.user_id === uid);
+      if (!u) return;
+      document.getElementById("avatar").textContent = initials(u.display_name);
+      document.querySelector("#userCard .name").textContent = u.display_name;
+      document.querySelector("#userCard .dept").textContent = u.department;
+      document.getElementById("roleTags").innerHTML = u.roles
+        .map(r => `<span class="tag">${escapeHtml(r)}</span>`).join("");
+      document.getElementById("classTag").innerHTML =
+        `<span class="tag classification">${escapeHtml(u.max_classification)}</span>`;
+      const labels = u.source_labels || {};
+      document.getElementById("siloList").innerHTML = (u.allowed_sources || []).map(s => `
+        <div class="silo-item">
+          <span class="silo-icon">${SILO_ICONS[s] || "📁"}</span>
+          <div><strong>${escapeHtml(s)}</strong><span>${escapeHtml(labels[s] || "Enterprise data")}</span></div>
+        </div>`).join("") || `<p style="color:var(--muted);font-size:0.9rem">No sources</p>`;
+      if (u.denied_tags?.length) {
+        document.getElementById("siloList").innerHTML += `
+          <div class="silo-item" style="border-color:rgba(244,63,94,0.3)">
+            <span class="silo-icon">🚫</span>
+            <div><strong>Blocked</strong><span>${escapeHtml(u.denied_tags.join(", "))}</span></div>
+          </div>`;
+      }
+    }
+
+    function setExamples(uid) {
+      const ex = EXAMPLES[uid] || [];
+      document.getElementById("examples").innerHTML = ex.map(q =>
+        `<button type="button" class="example-btn" data-q="${encodeURIComponent(q)}">${escapeHtml(q)}</button>`
+      ).join("");
+      document.getElementById("examples").querySelectorAll(".example-btn").forEach(b => {
+        b.onclick = () => { document.getElementById("question").value = decodeURIComponent(b.dataset.q); };
+      });
+    }
+
+    function setupDemoSwitch() {
+      document.getElementById("demoSwitch").innerHTML = DEMO_USERS.map(u =>
+        `<button type="button" class="demo-chip" data-id="${u.id}">${u.label}</button>`
+      ).join("");
+      document.getElementById("demoSwitch").querySelectorAll(".demo-chip").forEach(btn => {
+        btn.onclick = () => {
+          document.getElementById("user").value = btn.dataset.id;
+          document.getElementById("user").dispatchEvent(new Event("change"));
+          document.getElementById("question").value = "What is the CEO total compensation package?";
+        };
+      });
+    }
+
+    async function loadUsers() {
+      const r = await fetch("/users");
+      const data = await r.json();
+      usersData = data.users;
+      const sel = document.getElementById("user");
+      sel.innerHTML = usersData.map(u =>
+        `<option value="${u.user_id}">${escapeHtml(u.display_name)}</option>`
+      ).join("");
+      sel.onchange = () => { renderUserCard(sel.value); setExamples(sel.value); };
+      renderUserCard(sel.value);
+      setExamples(sel.value);
+      setupDemoSwitch();
+    }
+
+    function renderTrace(data) {
+      const t = data.retrieval_trace;
+      const sources = (t.routed_sources || []).map(s => escapeHtml(s));
+      const scores = t.top_scores || [];
+      const maxScore = Math.max(...scores, 0.01);
+      const roles = (data.rbac?.roles || []).map(r => `<span class="trace-chip">${escapeHtml(r)}</span>`).join("");
+
+      document.getElementById("trace").innerHTML = `
+        <div class="trace-block">
+          <div class="trace-label">Your question</div>
+          <div class="trace-query">${escapeHtml(t.query || "")}</div>
+        </div>
+        <div class="trace-block">
+          <div class="trace-label">Why these data silos?</div>
+          <div class="trace-reason">${escapeHtml(data.routing?.reasoning || "—")}</div>
+          <div class="trace-chips" style="margin-top:0.65rem">${sources.map(s => `<span class="trace-chip">${s}</span>`).join("")}</div>
+        </div>
+        <div class="trace-block">
+          <div class="trace-label">Retrieval pipeline (RBAC applied)</div>
+          <div class="trace-stats">
+            <div class="trace-stat"><div class="num">${t.chunks_retrieved ?? 0}</div><div class="cap">Candidates found</div></div>
+            <div class="trace-stat"><div class="num ok">${t.chunks_after_rbac ?? 0}</div><div class="cap">Allowed for you</div></div>
+            <div class="trace-stat"><div class="num warn">${t.chunks_denied ?? 0}</div><div class="cap">Withheld by RBAC</div></div>
+          </div>
+        </div>
+        ${scores.length ? `
+        <div class="trace-block">
+          <div class="trace-label">Top relevance scores</div>
+          <div class="trace-scores">
+            ${scores.map((s, i) => `
+              <div class="trace-score-row">
+                <span>#${i + 1}</span>
+                <div class="trace-score-bar"><div class="trace-score-fill" style="width:${Math.round((s / maxScore) * 100)}%"></div></div>
+                <span style="font-family:JetBrains Mono,monospace;color:var(--text-secondary)">${s}</span>
+              </div>`).join("")}
+          </div>
+        </div>` : ""}
+        <div class="trace-block">
+          <div class="trace-label">Active roles</div>
+          <div class="trace-chips">${roles || "—"}</div>
+        </div>
+        <button type="button" class="trace-raw-toggle" id="traceRawBtn">Show raw JSON (technical)</button>
+        <pre class="trace-raw" id="traceRaw"></pre>
+      `;
+
+      document.getElementById("traceRaw").textContent = JSON.stringify({
+        query: t.query,
+        routed_sources: t.routed_sources,
+        routing_reasoning: data.routing?.reasoning,
+        chunks_retrieved: t.chunks_retrieved,
+        chunks_after_rbac: t.chunks_after_rbac,
+        chunks_denied: t.chunks_denied,
+        top_scores: t.top_scores,
+        roles: data.rbac?.roles,
+        refused: data.refused,
+      }, null, 2);
+
+      document.getElementById("traceRawBtn").onclick = () => {
+        document.getElementById("traceRaw").classList.toggle("open");
+        document.getElementById("traceRawBtn").textContent =
+          document.getElementById("traceRaw").classList.contains("open")
+            ? "Hide raw JSON" : "Show raw JSON (technical)";
+      };
+    }
+
+    document.getElementById("traceToggle").onclick = () => {
+      const p = document.getElementById("trace");
+      const open = p.classList.toggle("open");
+      document.getElementById("traceChevron").textContent = open ? "▲" : "▼";
+    };
+
+    async function submitQuestion() {
+      const btn = document.getElementById("askBtn");
+      const q = document.getElementById("question").value.trim();
+      if (!q) return;
+
+      btn.disabled = true;
+      btn.classList.add("loading");
+      document.getElementById("welcome").style.display = "none";
+      const panel = document.getElementById("resultPanel");
+      panel.style.display = "block";
+      const ans = document.getElementById("answer");
+      ans.textContent = "Searching authorized silos and generating grounded response…";
+      ans.className = "answer-card loading";
+      document.getElementById("citations").innerHTML = "";
+      document.getElementById("statsRow").innerHTML = "";
+      document.getElementById("trace").textContent = "";
+      document.getElementById("trace").classList.remove("open");
+
+      try {
+        const r = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: document.getElementById("user").value,
+            question: q,
+          }),
+        });
+        const raw = await r.text();
+        let data;
+        try { data = JSON.parse(raw); } catch { throw new Error(raw || r.statusText); }
+        if (!r.ok) throw new Error(data.detail || `Server error ${r.status}`);
+
+        ans.textContent = data.answer;
+        ans.className = "answer-card" + (data.refused ? " refused" : "");
+
+        const pct = Math.round((data.confidence || 0) * 100);
+        const intent = data.routing?.intent || "—";
+        document.getElementById("statsRow").innerHTML = `
+          <div class="metric">
+            <div class="label">Confidence</div>
+            <div class="value">${pct}%</div>
+            <div class="confidence-bar"><div class="confidence-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="metric"><div class="label">Intent</div><div class="value small">${escapeHtml(intent)}</div></div>
+          <div class="metric"><div class="label">Citations</div><div class="value">${data.citations.length}</div></div>
+          <div class="metric"><div class="label">RBAC withheld</div><div class="value">${data.withheld_count}</div></div>
+        `;
+
+        document.getElementById("citeCount").textContent =
+          `${data.citations.length} source${data.citations.length !== 1 ? "s" : ""}`;
+
+        document.getElementById("citations").innerHTML = data.citations.length
+          ? data.citations.map((c, i) => `
+              <article class="citation">
+                <span class="citation-rank">${i + 1}</span>
+                <div>
+                  <div class="citation-source">${escapeHtml(c.label)}<span class="citation-score">relevance ${c.score}</span></div>
+                  <p class="citation-snippet">${escapeHtml(c.snippet)}</p>
+                </div>
+              </article>`).join("")
+          : `<p style="color:var(--muted);padding:1rem">No citations returned — content may be blocked by RBAC for this user.</p>`;
+
+        renderTrace(data);
+
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (e) {
+        ans.textContent = "Something went wrong: " + e.message;
+        ans.className = "answer-card refused";
+      }
+      btn.disabled = false;
+      btn.classList.remove("loading");
+    }
+
+    document.getElementById("askBtn").onclick = submitQuestion;
+    document.getElementById("question").addEventListener("keydown", e => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submitQuestion(); }
+    });
+
+    loadHealth();
+    loadUsers();
+    setInterval(loadHealth, 30000);
+  </script>
+</body>
+</html>

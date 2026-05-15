@@ -1,0 +1,9 @@
+ACME CORPORATION — REMOTE WORK POLICY (HR-2024-07)
+Classification: INTERNAL | Source: documents | Allowed roles: employee, hr_manager, executive, auditor
+
+Effective January 2024, all full-time employees may work remotely up to 3 days per week with manager approval.
+Contractors are limited to on-site access only unless a written exception is granted by HR (ticket prefix HR-EXC).
+Security requirements: VPN mandatory, company-managed laptop, MFA enabled on all SaaS tools.
+Violations of remote access policy are logged under audit category REMOTE_ACCESS and reviewed quarterly.
+
+Contact: hr-policy@acme.corp | Document ID: DOC-HR-001

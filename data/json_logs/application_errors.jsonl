@@ -1,0 +1,3 @@
+{"timestamp": "2024-05-15T03:22:19Z", "event_type": "api_error", "service": "payments-api", "level": "ERROR", "message": "Connection pool exhausted: max=50 active=50", "trace_id": "tr-9f2a1b"}
+{"timestamp": "2024-05-15T03:25:44Z", "event_type": "api_error", "service": "payments-api", "level": "WARN", "message": "Retry succeeded after 2 attempts", "trace_id": "tr-9f2a1c"}
+{"timestamp": "2024-05-16T10:01:00Z", "event_type": "batch_warning", "service": "reporting-batch", "level": "WARN", "message": "Job sales_rollup exceeded SLA by 120 minutes", "trace_id": "tr-batch-441"}

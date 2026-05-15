@@ -1,0 +1,6 @@
+ACME ON-CALL SCHEDULE — MAY 2024
+Classification: INTERNAL | Source: operational | Allowed roles: employee, engineer, executive
+
+Week 2024-05-13: payments-api — Bob Martinez (primary), Jane Doe (secondary)
+Week 2024-05-20: auth-service — team-auth rotation
+Escalation: PAGER-OPS → VP Engineering → COO (Eve Nakamura) for SEV-1 only.

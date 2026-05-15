@@ -1,0 +1,49 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 904 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+(engineering_incident_runbook) Tj
+0 -14 Td (ACME ENGINEERING ? INCIDENT RESPONSE RUNBOOK v3.2) Tj
+0 -14 Td (Classification: CONFIDENTIAL | Source: documents | Allowed roles: engineer, executive, aud) Tj
+0 -14 Td () Tj
+0 -14 Td (Severity definitions:) Tj
+0 -14 Td (  SEV-1: Customer-facing outage > 15 minutes ? page on-call immediately \(PAGER-OPS\).) Tj
+0 -14 Td (  SEV-2: Degraded service or partial outage ? war room within 30 minutes.) Tj
+0 -14 Td (  SEV-3: Non-customer impact ? resolve within business hours.) Tj
+0 -14 Td () Tj
+0 -14 Td (On-call rotation: payments-api \(Bob Martinez primary\), auth-service \(team-auth\). Escal) Tj
+0 -14 Td (Post-incident reviews must be filed within 5 business days in folder reports/postmortems/.) Tj
+0 -14 Td () Tj
+0 -14 Td (Related log query: filter json_logs for event_type "api_error" and service "payments-api".) Tj
+0 -14 Td () Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001196 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1266
+%%EOF
